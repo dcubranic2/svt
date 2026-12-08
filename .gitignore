@@ -1,0 +1,26 @@
+# Visual Studio build output
+[Dd]ebug/
+[Rr]elease/
+x64/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.lastbuildstate
+*.recipe
+*.log
+
+# Visual Studio per-user / IDE state
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+*.aps
+
+# Old Visual C++ 6 workspace state
+*.ncb
+*.opt
+*.plg
