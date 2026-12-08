@@ -1,0 +1,56 @@
+xbase  160
+yoff 30
+
+width 1
+grid 40,40,7,7 | box 0,0,7,7
+
+width 2
+line -20,0,-20,280
+font 3
+textr -28,-10 "1"
+textr -28,260 "0"
+
+line 0,300,280,300
+
+textc  0,300 "0"
+textc 280,300 "1"
+
+font 4
+textr -40,125 "T"
+textc 140,320 "S"
+
+width 3
+grid 4,4,70,70 | box 0,0,70,70
+width 4
+disk 38,192,5
+width 1
+line 38,192,0,210
+
+
+xbase 600
+
+width 1
+grid 20,20,14,14 | box 0,0,14,14
+
+width 2
+line -20,0,-20,280
+font 3
+textr -28,-10 "1"
+textr -28,260 "0"
+
+line 0,300,280,300
+
+textc  0,300 "0"
+textc 280,300 "1"
+
+font 4
+textr -40,125 "T"
+textc 140,320 "S"
+
+width 3
+grid 2,2,140,140 | box 0,0,140,140
+width 4
+disk 38,192,5
+width 1
+line 38,192,0,280
+

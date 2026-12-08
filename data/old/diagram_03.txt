@@ -1,0 +1,52 @@
+font 5
+label -42,88,-71
+textc 20,-55 "5"
+label 102,208,-71
+textc 155,-55,"2"
+
+xbase 210
+yoff 50
+font 5
+textc 60,-50 "Page table"
+width 2
+grid 1,16,0,28 | box 0,0,130,28
+width 2
+box -1,139,131,169
+font 3
+text 6,139 "011100000"
+font 3
+grid 1,16,0,28 | jval -20,0
+font 3
+textc -90,50 "Page"
+textc -90,85 "number"
+
+
+width 1
+#line 125,154,220,240
+font 2
+textr 225,235 "011100000"
+
+xoff 230
+font 5
+textc 40,-55 "Memory"
+width 1
+grid 1,120,0,4 | box 0,0,70,4
+width 3
+yoff 20
+grid 1,4,0,108 | box 0,0,70,108
+box 0,-20,0,462
+box 70,-20,70,462
+
+width 2
+line 75,220,175,0
+line 75,323,175,440
+
+xoff 180
+width 1
+grid 1,20,0,22 | box 0,0,160,22
+width 2
+box 0,0,160,440
+width 3
+box 0,44,160,66
+font 3
+grid 1,20,0,22 | jval 200,0

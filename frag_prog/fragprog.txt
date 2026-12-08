@@ -1,0 +1,93 @@
+!!ARBfp1.0
+   PARAM one_half = 0.5;
+   PARAM two55 = 255;
+   PARAM two = 2;
+   PARAM zero = 0;
+   PARAM neg_one = -1;
+
+   ATTRIB tex  = fragment.texcoord[0];
+
+   PARAM mip_bias = program.env[0];  # .x = mip_debug_bias; .y = mip_trilerp_bias
+   PARAM phys_size_recip = program.env[1];
+   PARAM page_size_log2 = program.env[2];
+   PARAM page_table_size = program.env[3];
+   PARAM virt_tex_size = program.env[4];
+
+   TEMP page,bias, mip, coord_low, page_pos, final_coord;
+
+   # compute a bias -- this should get precomputed
+   ADD bias.w, page_size_log2.x, mip_bias.x;
+   SUB bias.w, bias.w, one_half;
+
+# vec3 page        = texture2D(page_tex, address.st, page_size_log2 - 0.5 + mip_debug_bias);
+   # use the top bits to get the page info; bias to get page mipmaps correct
+   MOV bias.xy, tex;
+   TXB page, bias, texture[0], 2D;
+
+   MAD page, page, two55, one_half;
+   FLR page, page;
+
+# float mip2       = floor(exp2(page.b * 255.0) + 0.5);
+   # extract the mipmap level into a scale factor
+   SUB page.b, zero, page;
+   EX2 mip.y, page.b;
+
+# vec2 coord_low   = fract(address / mip2 * page_table_size);
+   # extract the bits BELOW the page table index
+   # except bias that by mipmapping, since mipmapped pages cover large regions
+   MUL coord_low.xy, tex, mip.y;
+   MUL coord_low.xy, coord_low, page_table_size;
+   FRC coord_low.xy, coord_low;
+
+# vec2 page_pos    = floor(page.rg * 255.0 + 0.5);
+   MOV page_pos, page;
+
+# vec2 final_coord = page_pos + coord_low * 60.0/64.0 + 2/64.0;
+   PARAM page_fraction = program.env[5];
+   PARAM page_offset = program.env[6];
+   MAD final_coord.xy, coord_low, page_fraction, page_offset;
+   ADD final_coord.xy, final_coord, page_pos;
+
+# final_coord = final_coord * phys_size_recip;
+   MUL final_coord.xy, final_coord, phys_size_recip;
+
+   MOV final_coord.w, mip_bias.x;
+   ADD final_coord.w, final_coord.w, mip_bias.y;
+
+   PARAM light_dir = { 0.577, -0.577, 0.577 };
+   PARAM light_color = { 0.8,0.6,0.4,0 };
+   PARAM ambient = { 0.35,0.55,0.75,1 };
+
+   TEMP bumped, bump, lighting, color;
+
+   # sample bump-map, perturb normal
+   TXB color, final_coord, texture[1], 2D;
+   TXB bump , final_coord, texture[2], 2D;
+
+   ATTRIB normal  = fragment.texcoord[1];
+   ATTRIB tangent = fragment.texcoord[2];
+   ATTRIB bitangent = fragment.texcoord[3];
+
+   MAD bump.xyz, bump, two, neg_one;
+   MUL bumped.xyz, normal, bump.z;
+   MAD bumped.xyz, tangent, bump.y, bumped;
+   MAD bumped.xyz, bitangent, bump.x, bumped;
+
+   # normalize
+   DP3 bump.x, bump, bump;
+   RSQ bump, bump.x;
+   MUL bumped.xyz, bumped, bump;
+
+   # compute lighting
+   DP3_SAT lighting, bumped, light_dir;
+   MAD lighting, lighting, light_color, ambient;
+
+#  vec3 old_normal = gl_TexCoord[1].xyz;
+#   float front_scale = clamp(dot(old_normal, light) * 16+1, 0,1);
+#   lbright *= front_scale;
+
+#   MOV lighting, ambient;
+   MUL result.color, lighting, color;
+   #MOV result.color, ambient;
+
+END

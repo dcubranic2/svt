@@ -1,0 +1,22 @@
+xbase 245
+yoff -20
+
+width 1
+grid 48,48,11,11 | box 0,0,11,11
+width 3
+grid 8,8,66,66 | box 0,0,66,66
+
+
+#font 5
+#textc 60,-50 "Page table"
+#width 2
+#grid 1,16,0,28 | box 0,0,130,28
+#width 2
+#box -1,139,131,169
+#font 3
+#text 6,139 "010100000"
+#font 3
+#grid 1,16,0,28 | jval -20,0
+#font 3
+#textc -90,50 "Page"
+#textc -90,85 "number"

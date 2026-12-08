@@ -1,0 +1,6 @@
+yoff 150
+label -115,118,7
+label  128,320,7
+font 3
+textc 2,20 "page TC"
+textc 225,20 "within-page TC"

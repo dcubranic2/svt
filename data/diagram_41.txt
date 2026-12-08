@@ -1,0 +1,20 @@
+xbase  160
+yoff 30
+
+width 1
+grid 40,40,7,7 | box 0,0,7,7
+
+width 2
+line -20,0,-20,280
+font 3
+textr -28,-10 "1"
+textr -28,260 "0"
+
+line 0,300,280,300
+
+textc  0,300 "0"
+textc 280,300 "1"
+
+font 4
+textr -40,125 "T"
+textc 140,320 "S"

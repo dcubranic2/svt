@@ -1,0 +1,689 @@
+==
+
+GDC 2008
+
+
+
++Sparse Virtual Textures
+
+
+
+Sean Barrett
+sean@nothings.org
+
+== Virtual Texture
+
+!diagram 10
+
+== Virtual Texture
+
+!diagram 11
+
+== Virtual Texture
+
+!diagram 12
+
+== Sparse Virtual Texture
+
+!diagram 13
+
+== Sparse Virtual Texture
+
+!diagram 14
+
+== Sparse Virtual Texture
+
+!diagram 15
+
+== Sparse Virtual Texture
+
+!diagram 16
+
+== Sparse Virtual Texture
+
+!diagram 17
+
+== Sparse Virtual Texture
+
+!diagram 18
+
+== Sparse Virtual Texture
+
+!diagram 19
+
+== Sparse Virtual Texture
+
+!diagram 20
+
+== Sparse Virtual Texture
+
+!diagram 21
+
+== Sparse Virtual Texture
+
+!diagram 22
+
+== Sparse Virtual Texture
+
+!diagram 23
+
+== Sparse Virtual Texture
+
+!diagram 24
+
+== Sparse Virtual Texture
+
+!diagram 25
+
+== Sparse Virtual Texture
+
+!diagram 26
+
+== Sparse Virtual Texture
+
+!diagram 27
+
+== Sparse Virtual Texture
+
+!diagram 28
+
+== Sparse Virtual Texture
+
+!diagram 29
+
+== Sparse Virtual Texture
+
+!diagram 301
+
+== Sparse Virtual Texture
+
+!diagram 30
+
+== Sparse Virtual Texture
+
+!diagram 31
+
+== Sparse Virtual Texture
+
+!diagram 32
+
+== Sparse Virtual Texture
+
+!diagram 33
+
+== Sparse Virtual Texture
+
+!diagram 34
+
+== Sparse Virtual Texture
+
+!diagram 35
+
+== Sparse Virtual Texture
+
+!diagram 36
+
+=- Why?
+
+* Large textures / texel count
+* No texture budget
+
+== Goal
+
+* Implement "exact" virtual texturing
+** Within round-off
+
+== SVT Implementation
+
+* Simple pixel shader
+* Simple management
+* Detailed pixel shader
+* Detailed texture management
+
+==
+
+
+
+++Simple Pixel Shader
+
+== Virtual Memory Address Translation
+!diagram 2
+
+== Texture Coordinate Translation
+
+
+
+^Binary float:
+^                        0.0100100101001110110010
+!diagram 6
+
+
+
+
+^Multiply by power of two
+
+== Page Table Access
+!diagram 21
+
+== Simple Shader
+
+--`page_phys_tc = texture2D(page_tex, vtex_tc);
+
+== Simple Shader
+
+--`page_phys_tc = texture2D(page_tex, vtex_tc);
+
+``within_page_tc = ?
+
+== Offset Depends on Mip Level
+
+!diagram 38
+
+== Offset Depends on Mip Level
+
+!diagram 39
+
+== Offset Depends on Mip Level
+
+!diagram 40
+
+
+== Virtual Texture Coordinates
+
+!diagram 41
+
+== Virtual Texture Coordinates
+
+!diagram 42
+
+== Virtual Texture Coordinates
+
+!diagram 43
+
+== Virtual Texture Coordinates
+
+!diagram 44
+
+
+== Virtual Texture Coordinates
+
+!diagram 45
+
+== Virtual Texture Coordinates
+
+!diagram 46
+
+== Within-Page Offset
+
+
+* Convert S,T to texels
+* Mod by page size
+
+
+== Within-Page Offset
+
+
+
+^Binary float:
+^                        0.0100100101001110110010
+!diagram 6
+
+
+== Within-Page Offset
+
+!diagram 51
+
+== Within-Page Offset
+
+!diagram 47
+
+== Within-Page Offset
+
+!diagram 48
+
+== Within-Page Offset
+!diagram 49
+
+== Within-Page Offset
+
+!diagram 50
+
+== Simple Shader
+
+--`page_phys_tc = texture2D(page_tex, vtex_tc);
+
+``within_page_tc = exp2(mip_level) * vtex_tc;
+`within_page_tc = fract(vtex_tc);
+
+#```within_page_tc *= rescale_page_to_physical;
+#`final_tc = page_phys_tc + within_page_tc;
+
+#`sample = texture2D(diffuse_tex, phys_tc)
+
+== Within-Page Offset Scale
+
+!diagram 52
+
+== Simple Shader
+
+--`page_phys_tc = texture2D(page_tex, vtex_tc);
+
+`within_page_tc = exp2(mip_level) * vtex_tc;
+`within_page_tc = fract(vtex_tc);
+
+``within_page_tc *= rescale_page_to_physical;
+``phys_tc = page_phys_tc + within_page_tc;
+
+``sample = texture2D(diffuse_tex, phys_tc)
+
+==
+
+
+
+
+
+
+++Simple Texture Management
+
+== What Textures Do We Need?
+
+* Render scene to find out
+* Readback page IDs and mip levels
+
+== What Textures Do We Need?
+
+!diagram 37
+
+== SVT Missing Data
+
+!diagram 32
+
+== SVT Missing Data
+
+!diagram 53
+
+== SVT Missing Data
+
+* Shader assumes data is there
+* What if it's not?
+* "Page Fault"
+
+=- Page Faults in VM
+
+* VM approach is to block
+** "Just too late"
+** Pixel processors already massively parallel
+*** To tolerate memory latency
+*** DX10 just much higher latency
+** Not an option for SVT
+
+== SVT Page Faults
+
+* VM cannot keep running 
+* Graphics can tolerate wrong output
+* Mipmap
+
+== 
+!mipsub 1
+++SVT Missing Data
+
+==
+!mipsub 2
+++SVT Missing Data
+
+==
+!mipsub 3
+++SVT Missing Data
+
+==
+!mipsub 4
+++SVT Missing Data
+
+==
+!mipsub 5
+++SVT Missing Data
+
+==
+!mipsub 6
+++SVT Missing Data
+
+==
+!mipsub 7
+++SVT Missing Data
+
+==
+!mipsub 8
+++SVT Missing Data
+
+==
+!mipsub 9
+++SVT Missing Data
+==
+!mipsub 10
+++SVT Missing Data
+
+== Mipmap Substitution
+
+* Chosen page must contain VTC
+* Need correct mipmap level
+
+== Page Table Entry
+
+* Coordinates of physical page
+* Mipmap level
+
+== SVT Texture Usage
+
+* Proportional to resolution
+* Mip-bias dependent
+* This demo:
+** 1024 x 768
+** 4M physical texels
+** plus page table texels
+
+==
+
+
+
+++Detailed Pixel Shader
+
+== Fragment Shader Complexities
+
+* Bias
+* Precision
+* Filtering
+
+== Page Table Bias
+
+!diagram 54
+
+== Texture Precision
+
+--`page = texture2D(page_tex, vtex_tc);
+
+``within_tc = exp2(page.b) * vtex_tc;
+```within_tc = fract(within_tc);
+
+`within_tc *= rescale_page_to_physical; 
+`phys_tc  = page.rg + within_tc;
+
+`sample = texture2D(diffuse_tex, phys_tc);
+
+== Texture Precision
+
+--`page = texture2D(page_tex, vtex_tc);
+``page = floor(page*255 + 0.5);
+```
+`within_tc = exp2(page.b) * vtex_tc;
+`within_tc = fract(within_tc);
+
+``phys_tc = page.rg + within_tc;
+`phys_tc *= rescale_page_to_physical; 
+
+```sample = texture2D(diffuse_tex, phys_tc);
+
+
+== Mipmapped Assembly
+
+---`TEX page, vtex_tc, texture[0], 2D;
+
+`MAD page, page, const_255, one_half;
+`FLR page, page;
+
+`EX2 page.b, page.b;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+
+`TEX color, phys, texture[1], 2D;
+
+== SVT Bilinear Filtering
+
+* Problem: samples outside page
+* Use texture filtering hardware
+
+== SVT Bilinear Filtering
+
+* Pad edges of physical pages
+* -Contract within-page TC
+
+== SVT Bilinear Filtering
+!diagram 62
+
+== SVT Bilinear Filtering
+!diagram 63
+
+== SVT Bilinear Filtering
+
+* -Pad edges of physical pages
+* Contract within-page TC
+
+== SVT Bilinear Filtering
+!diagram 64
+
+== SVT Bilinear Filtering
+!diagram 65
+
+== SVT Bilinear Filtering
+
+* Not a power of two
+
+== SVT Bilinear Assembly
+
+---`TEX page, vtex_tc, texture[0], 2D;
+
+`MAD page, page, const_255, one_half;
+`FLR page, page;
+
+`EX2 page.b, page.b;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+``MAD within.xy, within, ratio, offset;
+
+```ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+
+`TEX color, phys, texture[1], 2D;
+
+== Simplest Bilinear SVT Shader
+
+* Float page table texture
+* Page-constant computation
+
+== Simplest Bilinear SVT Shader
+(John Carmack)
+
+
+-`TEX page   , vtc , tex0     , 2D
+`MAD phys.xy, vtc , page.xyxy, page.zwzw
+`TEX color  , phys, tex1     , 2D
+
+==
+
+
+
+++Trilinear Filtering
+
+== SVT Trilinear
+
+* Use hardware filtering
+
+== SVT Trilinear
+!diagram 55
+
+== SVT Trilinear
+!diagram 56
+
+
+== SVT Trilinear
+
+* Mip level needs padding
+* Continuity across mip transitions
+
+== SVT Trilinear
+!diagram 57
+
+== SVT Trilinear
+!diagram 58
+
+== SVT Trilinear
+!diagram 59
+
+== SVT Trilinear Shader
+
+* Same shader
+* Different padding
+
+== SVT Trilinear Problem
+
+-`...
+`phys_tc *= rescale_page_to_physical; 
+``sample = texture2D(diffuse_tex, phys_tc);
+
+* Computes fractional mip-level
+** partial derivatives
+
+== SVT Trilinear Problem
+
+!diagram 60
+
+== SVT Trilinear Problem
+
+!diagram 61
+
+== SVT Solution
+
+* Compute correct gradients
+** Partials of VTC
+** Scale partials, not VTC
+
+== Trilinear Gradient Shader
+
+---`page = texture2D(page_tex, vtex_tc);
+`page = floor(page*255 + 0.5);
+`
+`within_scale = exp2(page.b);
+`within_tc = fract(within_scale * vtex_tc);
+`within_tc = within_tc * contraction + padding;
+
+`phys_tc = page.rg + within_tc;
+`phys_tc *= rescale_page_to_physical; 
+
+``gradient_scale = within_scale * contraction * rescale_p2p;
+`grad_ddx = ddx(vtex_tc) * gradient_scale;
+`grad_ddy = ddy(vtex_tc) * gradient_scale;
+`sample = texture2DGrad(tex, phys_tc, grad_ddx, grad_ddy);
+
+=- Simplest Correct Trilinear  (NV)
+
+`TEX p      , vtc , tex0, 2D
+`MAD phys.xy, vtc , p.x , p.yzyz
+`TEX phys.w , vtc , tex1, 2D
+`MAD phys.w , p.w , c16 , p.w
+`TXL color  , phys, tex2, 2D
+
+== SVT Trilinear Hack
+
+* No gradients/mipmap-level control
+* Replace page edges with mipmapped-edges
+** Bilerp mipmapped data back down
+** Exact match?
+
+== SVT Trilinear Hack
+
+!diagram 59
+
+== SVT Anisotropic Filter
+
+* More padding
+* Gradients
+* Needs more texture data
+
+==
+
+
+
+
+++Real-World Texture Management
+
+== What Pages Do We Need?
+
+* Transparency
+* Anti-aliasing
+* Rapid rotation
+
+== Mipmap Substitution
+
+* Not enough texture memory
+* Slow procedural generation
+* Disk streaming
+
+^Pop-in.
+
+== Page Management Algorithm
+
+* List all pages required
+* All mipmap pages
+* Drop high-res pages to fit memory
+* Lock pages already present
+* Download pages
+** LRU discard
+
+== Page Management Algorithm
+
+
+
+^Limited DL or procedural generation?
+
+^Download pages from lowest-res.
+
+==
+!mipsub 10
+++Page Table Management
+
+
+== Page Table Management
+
+* Unmap page:
+** Update page
+** Update descendents
+* Map page:
+** Update page
+** Update descendents
+* Sparse updating
+
+
+== Page Size
+
+^Smaller pages mean:
+* More padding (bad)
+* More page table traffic (bad)
+* Fewer unused texels (good)
+* More granular downloads (good)
+
+^Guess: 256, 128
+
+== DXT / S3TC
+
+* Exact match borders
+* Exact match mipmaps
+* Pad mip-level-1 by one DXT block
+* Use YCoCg in DXT5 (A = Y)
+
+== Sparse Virtual Textures
+
+
+^--After Feb 24, download source code from
+
+
+
+http://silverspaceship.com/src/svt
+
+
+
+-Sean Barrett
+--sean@nothings.org
+#--sean@silverspaceship.com
+

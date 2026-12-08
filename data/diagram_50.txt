@@ -1,0 +1,26 @@
+xoff -250
+yoff -20
+
+textc -30,0 "Mip level"
+textc -30,40 "(pages)"
+text  130,40 "Decimal place shift amount"
+yoff 130
+
+textr 0,0 "1x1"
+text  300,0 "0"
+font 6
+
+yoff 120
+
+textr 0,0, "2x2"
+text  300,0 "1"
+font 6
+
+
+yoff 160
+
+textr -20,-80, "..."
+
+
+textr 0,0, "16x16"
+text  300,0 "4"

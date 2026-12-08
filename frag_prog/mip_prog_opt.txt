@@ -1,0 +1,56 @@
+!!ARBfp1.0
+# just sample a texture for it? this texture could have to be huge, though
+#   PARAM page_size_log2 = program.env[2];
+#   PARAM one_half = { 0.5,0.5,0.5,0.5 };
+#   TEMP bias;
+#   SUB bias.w, page_size_log2, one_half;
+#   MOV bias.xy, fragment.texcoord;
+#   TXB result.color, bias, texture[0], 2D;
+
+   PARAM page_size_log2 = program.env[2];
+   PARAM page_table_size = program.env[3];
+   PARAM recip_256 = 0.00390625;
+   PARAM recip_255 = 0.00392156862745098;
+   PARAM zero = 0;
+   PARAM one = 1;
+   PARAM two = 2;
+   PARAM one_half = 0.5;
+   PARAM two56 = 256;
+   PARAM two55 = 255;
+   PARAM sixteen = 16;
+   PARAM fifteen = 15;
+   PARAM eight = 8;
+   PARAM eighth = 0.125;
+   PARAM one_sixteenth = 0.0625;
+   PARAM two55_over_sixteen = 15.9375;
+
+# todo: correct bias depends on the virtual texture size versus the mip-computing texture size
+# note that if the mip-computing texture isn't the same aspect ratio, we need to rescale one
+# of the axes appropriately?
+   TEMP mip, bias;
+   MUL bias, fragment.texcoord[0], program.env[7];
+   MOV bias.w, program.env[0].z;
+   TXB mip, bias, texture[0], 2D;
+   MUL mip.a, mip.a, two55_over_sixteen;
+
+   ADD mip.a, mip.a, program.env[0].w; # texture_mip_bias
+   #MAX mip.a, mip.a, zero;
+   MIN mip.a, mip.a, fifteen;
+   ADD mip.a, mip.a, program.env[6].x; # space_id
+
+   TEMP page, page_low, page_high;
+   MUL page.xy, fragment.texcoord[0], page_table_size;
+   FLR page.xy, page;
+   MUL page.xy, page, recip_256;
+   FRC page_low.xy, page;
+   FLR page_high.xy, page;
+
+   TEMP res;
+   MAD res.rg, page_low, two56, one_half;
+   FLR res.rg, res;
+   MAD res.b, page_high.y, sixteen, page_high.x;
+
+   MOV res.a, mip.a;
+   MUL res, res, recip_255;
+   MOV result.color, res;
+END

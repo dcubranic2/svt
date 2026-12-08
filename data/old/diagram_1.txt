@@ -1,0 +1,29 @@
+# left-of-center
+
+xbase 250
+yoff 50
+textc -200,-30 "Virtual memory"
+
+yoff 100
+textr -20,0 "Virtual address:"
+text 20,0 "000100100101001110110010"
+
+# center
+xbase 300
+yoff 100
+font 7
+text 20,0 "00010010010100 1110110010"
+font 6
+label 344,557,54
+label 22,325,54
+# center under label
+xoff 171
+yoff 65
+textc 0, 0 "page"
+textc 0,40 "number"
+# center under label
+xbase 300
+xoff 450
+textc 0, 0 "within-page"
+textc 0,44 "offset"
+

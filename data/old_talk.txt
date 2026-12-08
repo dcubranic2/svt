@@ -1,0 +1,1365 @@
+==
+
+GDC 2008
+
+
+
++Sparse Virtual Textures
+---aka
+--Airplanes Don't Fly Sideways
+
+
+Sean Barrett
+sean@nothings.org
+
+== Virtual Texture
+
+!diagram 10
+
+
+
+* A new nation
+** Brought forth by our fathers
+*** Four score and seven years ago
+** Conceived in liberty
+** Dedicated to one proposition
+*** All men are created equal
+
+== This Talk
+
+Sparse Virtual Texture (SVT)
+
+* Motivation for SVT
+* Review virtual memory
+* SVT mechanism
+* SVT policies
+
+== What is SVT?
+
+o Generalization of virtual memory to texturing
+o Very large textures
+** 32,000 x 32,000 texels
+** 256,000 x 256,000 texels
+** larger than DX10 virtual texture
+o Very large (virtual) texel count
+** Even using 4096x4096 textures
+*** -or 1024x1024
+o Geometry-independent
+** Hard work in pixel shader
+** No splitting geometry along tiles
+** LOD-independent
+** Use one SVT on multiple geometries
+
+=- What is SVT? (original slide)
+
+o Generalization of virtual memory to texturing
+o Very large textures
+** 32,000 x 32,000 texels
+** 256,000 x 256,000 texels
+** larger than DX10 virtual texture
+o Very large (virtual) texel count
+** Even using 4096x4096 textures
+o Application-controlled
+** Download visible texels on the fly
+** "policy"
+o Geometry-independent
+** Hard work in pixel shader ("mechanism")
+** No splitting geometry along tiles
+** LOD-independent
+** Use one SVT on multiple geometries
+
+
+== Why do SVT?
+!special 1
+
+o Very large textures
+** Unique texturing
+*** Very high-res close-up detail
+*** Large continuous worlds
+*** not both!
+o Offline procedural texturing
+** Not necessarily Perlin-noise-style
+** Composite large tiles/decals at a time
+*** Artist-friendly
+*** Composite mipmaps
+o Reduce state changes
+** Pack common-material textures together
+** Instance variations
+o Unified texture memory management
+o No texture budget
+** -from hardware
+** -only e.g. on disk
+
+=- Virtual Memory
+
+* Much larger apparent memory than RAM
+* "Extra" memory is stored on disk
+** RAM is a cache of all memory
+* Terminology:
+** "Physical"
+** "Virtual" (aka "Logical")
+
+=- Virtual Memory
+
+* "Physical"
+** Physical memory = RAM
+** Physical address = RAM address
+* "Virtual"
+** Virtual memory = RAM + disk
+** Virtual address
+*** unique identifier
+
+=- VM Mechanism
+
+Virtual-to-physical mapping
+
+o Constraints
+** In hardware
+** Fast
+** Don't use much memory
+o Exploitables
+** Spatial locality 
+** Temporal locality
+o Strategy
+** Divide into pages (fixed-size blocks)
+** Each page is in memory or on disk
+
+=- VM Mechanism: Pages
+
+Virtual-to-physical mapping
+
+* Virtual memory divided into pages
+o Physical memory divided into pages
+o How to map pages?
+** Same problem, but at page granularity
+** Much smaller size reduces memory costs
+** --Disk transfers of a page at a time
+
+=- VM Mechanism: Page Mapping
+
+* Page table
+** Array of memory addresses of in-memory pages
+** Easy hardware decoding
+*** Index fixed-address array with page_number*4
+*** If invalid address, page fault
+* Final physical address
+** Physical page address
+** Add within-page offset
+* -Two memory accesses: page table, mapped page
+
+== VM: Page Layout
+!diagram 1
+
+== VM Mechanism: Page Mapping
+!diagram 2
+
+== 
+Address: 000101 00010
+
+!diagram 3
+
+== VM Implementation
+
+* Two memory accesses
+** Access page table
+** Access physical page
+
+=- VM Page Fault
+
+* Access to unavaliable virtual memory
+* VM manager swaps in page
+* Policy decides what page to swap out
+** LRU
+** Working set
+* "Just-Too-Late" not "Just-In-Time"
+
+=- VM Page Pages
+
+o Page table memory usage
+** 4K pages (12-bit)
+** 32-bit address space
+** Page number is 20 bits
+** Page table requires 4MB
+o Given 1MB RAM, 4MB is too much
+** 1MB RAM = 256 4K pages
+** Page table = 1024 4K pages
+o Virtualize page table
+** Page table needs 1024 pages
+** Only requires one page
+** I.e. one "page-page"
+** Page-table pages might be sparse
+*** Half of RAM for page tables
+*** Half of RAM for swapped-in data
+o TLB
+o Necessary when virtual >> physical
+
+=- VM Applications
+
+* Processes use more memory than RAM
+** Without changing how they're programmed
+* Inter-app memory protection
+* Separate address space per-application
+** Total virtual space is even larger
+
+== Sparse Virtual Textures
+
+* Apply VM concept to texturing
+* Leverage texture-mapping hardware
+
+== Virtual Textures: use VM
+
+* DX10 virtual texture
+* Just-Too-Late?
+* Constrained by CPU memory
+
+=- Do it ourselves
+
+* RAM <=> Physical texture
+* Virtual memory <=> Virtual texture
+* Virtual address <=> Virtual texture coordinate
+** "VTC"
+* Need mapping between the two
+* Need to handle "page faults"
+
+== Do it ourselves
+
+* Divide up large virtual texture into pages
+* Virtual space is 2D
+* Page is 2D
+** 256x256, 128x128, 64x64, etc.
+*** -Will come back to this
+
+== Virtual Textures, in pages
+!diagram 4
+
+== Other approaches
+
+* Split geometry at tile/page boundaries
+* Physical textures
+** many small (tile-sized) textures
+** or pack, use texture matrix
+** regardless, need per-tile state changes
+
+== Sparse Virtual Textures
+
+* Virtual space is 2D
+* Texture coordinates in primitives are virtual
+** "VTC" = virtual texture coordinates
+* Map virtual references to physical references
+* Physical texture divided into pages
+** Each physical page implements a virtual page
+*** -Location in physical texture is arbitrary
+**** -No correlation between adjacent physical pages
+***** --Physical pages can be just anywhere in the physical texture
+****** ----They're spread willy-nilly, just anywhere
+
+== Sparse Virtual Textures
+
+* Do VM technology to both coordinates
+** Simultaneously
+** Page table is 2D
+
+== Sparse Virtual Textures
+!diagram 5
+
+== Sparse Virtual Textures
+
+* Page-table calculations in fragment shader
+** --(Per-tile "state" of tesselated approach pushed into page table)
+* Two texture samples
+** Page table
+** Final texture
+*** Leverages texturing hardware
+*** Dependent texturing
+
+== SVT: Address mapping
+
+* Page table stores physical address of page
+** Assume float textures for simplicity for now
+** Nearest-neighbor sampling (no filtering)
+** Separate texture from "physical texture mem"
+* For each coordinate, do VM coordinates
+** Split off bottom bits as within-page
+** Split off top bits as page "number"
+
+== VM Mechanism: Page Mapping
+!diagram 2
+
+== SVT: Address mapping (cont)
+
+* --Page table stores physical address of page
+* --For each coordinate, do VM coordinates
+* Get physical page coordinates from page table
+* Add within-page TC to physical page TC
+
+== Sparse Virtual Textures
+!diagram 5
+
+== Implementing Fragment Shader
+
+* Implement "exact" virtual texturing
+** Within round-off of non-virtual result
+** -Assuming sufficient storage and perfect policy
+* The plan:
+** Implement nearest-neighbor
+** Add mipmapping
+** Add bilinear filtering
+** Add trilinear filtering
+** --Hand-wave anisotropic filtering
+
+== Coordinate mapping
+
+* Top/bottom bits?
+** 0 <= texcoord < 1
+** binary float: 0.0100100101001110110010
+
+** no bit operations
+** Use multiply, floor/fract
+*** multiply:     010010010100.1110110010
+*** floor:          010010010100.
+*** fract:                                   .1110110010
+!diagram 6
+
+== Explicit Mapping (GLSL)
+
+--``shifted_tc     = vtex_tc * page_table_size;
+``page_table_tc  = floor(shifted_tc);
+`within_page_tc = fract(shifted_tc);
+
+``page_table_tc  /= page_table_size;
+`within_page_tc *= rescale_virtual_to_physical;
+
+``page_phys_tc = texture2D(page_tex, page_table_tc);
+
+``phys_tc = page_phys_tc + within_page_tc;
+``sample = texture2D(diffuse_tex, phys_tc)
+
+== Explicit Mapping (cont)
+
+--``shifted_tc    =  vtex_tc * page_table_size;
+`page_table_tc =  floor(shifted_tc);
+`page_table_tc /= page_table_size;
+`page_phys_tc  =  texture2D(page_tex, page_table_tc);
+
+== Refined Nearest-Neighbor Shader
+
+--``page_phys_tc = texture2D(page_tex, vtex_tc);
+
+```within_page_tc = fract(vtex_tc * page_table_size);
+`within_page_tc *= rescale_virtual_to_physical;
+
+`final_tc = page_phys_tc + within_page_tc;
+
+`sample = texture2D(diffuse_tex, phys_tc)
+
+== Nearest-Neighbor Assembly
+--(GL Fragment Program)
+
+--`TEX page_phys_tc, vtex_tc, texture[0], 2D;
+
+`MUL within_tc, vtex_tc, page_table_size;
+`FRC within_tc, within_tc;
+
+`MAD final_tc, within_tc, rescale_v2p, page_phys_tc;
+
+```TEX sample, final_tc, texture[1], 2D;
+
+== SVT Missing Data
+
+* Shader assumes data is there
+* What if it's not?
+** Not enough texture memory for full res
+** Can't download new data fast enough
+** Data isn't available yet (disk streaming)
+* "Page Fault"
+
+=- Page Faults in VM
+
+* VM approach is to block
+** "Just too late"
+** Pixel processors already massively parallel
+*** To tolerate memory latency
+*** DX10 just much higher latency
+** Not an option for SVT
+
+== SVT Page Faults
+
+* Classic VM cannot keep running 
+** Program must produce correct results
+** VM must be truly transparent
+* Graphics can tolerate wrong output
+** Waiting for textures to stream?
+*** Classic answer: Use mipmaps!
+
+== SVT Page Faults
+
+* Page not available?
+** Substitute a mipmap page
+** Don't do in the pixel shader
+*** Do it in the page table
+* We need mipmapping anyway
+** Implement mipmapping first
+** Then use mipmapping to avoid faults
+
+== SVT Mipmapping
+
+* Size of mipmap pages
+** Same physical size, not half
+** Like clipmapping
+
+== SVT Mipmapping
+!diagram 7
+!special 2
+
+== SVT Mipmapping
+
+* How to know whether to use mipmap?
+** Same VTC could appear at many levels
+** Use a mipmapped texture
+** Use page-table access
+*** Page table is loaded as texture
+*** Turn on mipmapping (still no filtering)
+*** What data?
+
+== SVT Mipmapping
+
+* How to implement fragment shader?
+** Can't use current within-page TC
+*** Mipmapped pages cover larger VTC range
+** How to get correct range?
+*** Subtract page's VTC coordinate
+**** Requires huge bloat of page table
+*** Suppose all pages were larger?
+**** Shift bits!
+
+== SVT Mipmapping
+
+* VTC:    .0100100101001110110010
+-------
+* mip 0:    010010010100.1110110010
+* mip 1:    01001001010.0111011001
+* mip 2:    0100100101.0011101100
+* mip 3:    010010010.1001110110
+* mip 4:    01001001.0100111011
+* mip 5:    0100100.1010011101
+
+== SVT Mipmapping
+
+o How many bits to shift?
+** Must match page table lookup
+** Store in page table
+o Page table contents
+** Physical page texture coordinates
+*** As many bits as physical pages
+** Mipmap level
+#*** How many mipmap levels?
+
+=- SVT Mipmapping
+
+* Mipmapping with page table
+** Lowest-res page table is 1x1 pages
+*** -Non-orthogonal mipmapping
+** Mipmapping limited by number of pages
+*** 256 x 256 pages: 9 mipmap levels
+*** 2048 x 2048 pages: 12 mipmap levels
+** Range of mipmap levels: 0..15
+
+== SVT Mipmapping
+
+* Page table contents
+** Physical page texture coordinates
+*** S,T in R,G
+*** 8 bits means 256 x 256 physical pages
+**** way more than enough
+*** Need to remap these appropriately
+** Mipmap level
+*** 4 bits in B
+
+== Mipmapped Fragment Shader
+
+* Load page table entry
+** Need to bias to mipmap like virtual texels
+* Compute within-page coordinates
+** Rescaling based on page entry
+** Otherwise unchanged
+
+== Mipmapped Fragment Shader
+
+--``page = texture2D(page_tex, vtex_tc, page_size_log2);
+`page *= 255; // make integer
+
+``mip2 = exp2(page.b);
+
+``within_tc = fract(vtex_tc * page_table_size / mip2);
+
+``phys_tc  = page + within_page_tc;
+``phys_tc *= page_size_recip;
+
+```sample = texture2D(diffuse_tex, phys_tc);
+
+== Mipmapped Assembly
+
+---`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+
+`MUL page, page, const_255;
+`// [...]
+
+``// fract(vtex_tc * page_table_size / exp2(page.b))
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+
+```ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+
+`TEX color, phys, texture[1], 2D;
+
+== Mipmapped Assembly
+
+---`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+
+``MAD page, page, const_255, one_half;
+`FLR page, page;
+
+```// fract(vtex_tc * page_table_size / exp2(page.b))
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+
+`TEX color, phys, texture[1], 2D;
+
+== SVT Page Fault
+
+* Shader still assumes all data present
+* Or at least all data in page tables
+* What if "wrong" mipmap in page table?
+* Shader doesn't care
+** Derives within-page TC using page table data
+
+== SVT Page Substitution
+
+* Replace missing pages with low-res pages
+* Build and lock lowest-res mipmaps up-front
+* Completely fill page table
+** Even pages we think aren't visible
+*** If policy is wrong, we get low-res data
+* Exact same shader
+
+== SVT Bilinear
+
+* Problem: samples outside page
+** Adjacent physical pages uncorrelated
+* Leverage bilinear texture filter
+
+== SVT Bilinear
+
+------`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+`MAD page, page, const_255, one_half
+`FLR page, page
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+`TEX color, phys, texture[1], 2D;
+`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+`MAD page, page, const_255, one_half
+`FLR page, page
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+`TEX color, phys, texture[1], 2D;
+!base 420,198
+`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+`MAD page, page, const_255, one_half
+`FLR page, page
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+`TEX color, phys, texture[1], 2D;
+`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+`MAD page, page, const_255, one_half
+`FLR page, page
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+`TEX color, phys, texture[1], 2D;
+
+== SVT Bilinear
+
+* Problem: samples outside page
+* Leverage bilinear texture filter
+* Need "border texels"
+** Duplicate texels from adjacent pages
+
+== SVT Bilinear
+!diagram 9
+
+== SVT Bilinear
+!diagram 8
+
+
+== SVT Bilinear
+
+* Pad on one side or both?
+** I pad on both to avoid rounding issues
+*** -Or maybe bugs.
+* E.g. 64x64 page size
+** Actually need 65x65 texels
+*** I use 66x66
+*** -But see later slide
+
+== SVT Bilinear
+
+* Page table access unchanged
+o Within-page TC more complicated
+** Currently covers entire page range
+** Must contract to skip border texels
+
+== SVT Bilinear Contraction
+
+* Remap 0..1 within-page to cover logical space
+* Pixel centers vs. little squares
+* Ratio of logical size to physical size
+** Plus a constant
+
+== Bilinear Fragment Shader
+
+--`page = texture2D(page_tex, vtex_tc, page_size_log2);
+`page *= 255; // make integer
+
+`mip2 = exp2(page.b);
+
+`within_tc = fract(vtex_tc * page_table_size / mip2);
+``within_tc = within_tc * ratio + offset;
+
+```phys_tc  = page_phys_tc + within_page_tc;
+`phys_tc *= page_size_recip;
+
+`sample = texture2D(diffuse_tex, phys_tc);
+
+== Bilinear Assembly
+
+---`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+`MAD page, page, const_255, one_half;
+`FLR page, page;
+
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+
+``MAD within.xy, within, ratio, offset;
+
+```ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+
+`TEX color, phys, texture[1], 2D;
+
+== Simplest Bilinear SVT Shader
+
+* Use "vtc - floor(vtc)" instead of fract()
+* "floor(vtc)" is constant per page
+* Directly encode mipmap scaling
+** No exp2()
+* All math is linear
+* Collapse all page-constant math
+* Use float texture for page table
+* Remove biases from shader
+
+== Simplest Bilinear SVT Shader
+(John Carmack)
+
+
+`TEX p      , vtc , tex0  , 2D
+`MAD phys.xy, vtc , p.xyxy, p.zwzw
+`TEX color  , phys, tex1  , 2D
+
+
+^--But page table is bloated
+^---(3 or 4 floats; 4 as written, but "MAD ... p.x,p.yzyz")
+
+== SVTs are not power-of-two
+
+* Remove power-of-two page size constraint
+** Physical page power-of-two?
+*** Full packing of physical texture
+*** Virtual space not power-of-two
+*** --Avoid precision mismatch with implicit floor()?
+** Logical page power-of-two?
+*** Virtual space is power-of-two
+*** Imperfect packing of physical texture
+
+== SVT Trilinear
+
+* Leverage hardware
+** Mipmap "physical" texture
+** Only two levels
+*** Level 0 is same as current
+*** Level 1 is mipmap of level 0
+** Only used to get trilerp
+*** Further mipmapping through page table
+!special 3
+
+== SVT Trilinear
+
+* Implement "exact" virtual texturing
+** Within round-off of non-virtual result
+* Need seamlessness
+** Across page boundaries of mipmap
+** Across temporal mipmap transitions
+
+=- SVT Trilinear
+
+* Hardware enforces mapping between levels
+** Mipmap texel center location
+*** Centered between lower level texels
+
+=- SVT Trilinear
+
+@diagram 10
+
+I couldn't figure out how to diagram this clearly,
+given bilinear was already such a mess.
+
+== SVT Trilinear
+
+* Hardware enforces mapping between levels
+** Mipmap texel center location
+*** Centered between lower level texels
+* Need seamless page edges on both mip levels
+** Need one border texel on level 1
+*** Means two border texels on level 0
+* I border on both sides
+** Not sure if necessary or not
+
+== SVT Trilinear
+
+* Shader unchanged
+** +Different constants!
+* Page table unchanged
+* Physical texture needs one mipmap level
+
+== Actual Full Shader
+---`MOV bias.xy, fragment.texcoord[0];
+`MOV bias.w, mip_bias.z;
+`TXB page, bias, texture[0], 2D;
+`MAD page, page, two55, one_half;
+`FLR page, page;
+`SUB page.b,zero,page.b;
+`EX2 mip.y, page.b;
+`MUL coord_low.xy, fragment.texcoord[0], mip.y;
+`MUL coord_low.xy, coord_low, page_table_size;
+`FRC coord_low.xy, coord_low;
+`ADD page_pos.xy, page, one_half;
+`FLR page_pos.xy, page_pos;
+`MAD final_coord.xy, coord_low, page_frac, page_off;
+`ADD final_coord.xy, final_coord, page_pos;
+`MUL final_coord.xy, final_coord, phys_size_recip;
+`MOV final_coord.w, mip_bias.w;
+`TXB color, final_coord, texture[1], 2D;
+!special 4
+
+== SVT Trilinear Problem
+
+--`MOV final_coord.w, mip_bias.w;
+``TXB color, final_coord, texture[1], 2D;
+
+* Code uses a texture mipmap bias value
+* Where does initial mipmap level come from?
+* Totally implicit - up to driver
+
+== SVT Trilinear Problem
+
+* Mipmap level of dependent texturing
+* Partial derivatives of s,t
+** --w.r.t screen
+** --"gradient"
+* Computed with finite differences
+** At least on some hardware
+* Finite difference across page boundary
+** Huge!
+
+!special 5
+
+== SVT Trilinear Solution
+
+* Access texture using explicit mip level
+** Or just using gradients
+* Use correct gradients to compute mip level
+** Not physical texture partial derivatives
+** Partial derivatives of VTC
+*** Rescaled appropriately
+
+== Trilinear Gradient Shader
+---`page = texture2D(page_tex, vtex_tc, page_size_log2);
+`page *= 255; // make integer
+
+`mip2 = exp2(page.b);
+`
+`within_scale = page_table_size / mip2;
+`within_tc = fract(vtex_tc * within_scale);
+`within_tc = within_tc * ratio + offset;
+`
+`phys_tc  = page_phys_tc + within_page_tc;
+`phys_tc *= page_size_recip;
+`
+``gradient_scale = within_scale * ratio * page_size_recip;
+`grad_ddx = ddx(vtex_tc) * gradient_scale;
+`grad_ddy = ddy(vtex_tc) * gradient_scale;
+`sample = texture2DGrad(tex1, phys_tc, grad_ddx, grad_ddy);
+
+== Trilinear Gradient Assembly (NV)
+-----`MOV vtex_tc.w, page_size_log2;
+`TXB page, vtex_tc, texture[0], 2D;
+`MAD page, page, const_255, one_half;
+`FLR page, page;
+`
+`SUB page.b, page_table_log2, page;
+`EX2 page.b, page;
+`MUL within.xy, vtex_tc, page.b;
+`FRC within.xy, within;
+`
+`MAD within.xy, within, ratio, offset;
+`
+`ADD phys.xy, page, within;
+`MUL phys.xy, page_size_recip;
+`
+``MUL vtc_scaled.xy, vtex_tc, page_table_size
+`MUL vtc_scaled.xy, vtc_scaled.xy, ratio
+`DDX grad_x.xy, vtc_scaled
+`DDY grad_y.xy, vtc_scaled
+`MUL grad_x.xy, page.b
+`MUL grad_y.xy, page.b
+`
+`TXD color, phys, grad_x, grad_y, texture[1], 2D;
+
+== Simplest Correct Trilinear  (NV)
+
+`TEX p      , vtc , tex0, 2D
+`MAD phys.xy, vtc , p.x , p.yzyz
+`TEX phys.w , vtc , tex1, 2D
+`MAD phys.w , p.w , c16 , p.w
+`TXL color  , phys, tex2, 2D
+
+== SVT Trilinear Hack
+
+* Mipmap control not always available
+** --E.g. this laptop
+*** ---At least with OpenGL
+* Can't fake mipmap control with bias
+** Compute bias = correct - "bad"
+** Need to know "bad" mipmap level
+*** Requires partials
+**** Not always available
+***** --E.g. this laptop
+****** ---At least with OpenGL
+
+== SVT Trilinear Hack (cont)
+
+* Characterize bug to hack around it:
+** Incorrect mipmap computation along page edge
+*** Forces level-1 mipmap
+**** Inconsistently
+*** No way to avoid it
+* Force consistent "bug"
+** Make page edges always show level-1 mip
+*** Replace edge texels of level-0
+**** With bilerp of level-1
+**** I actually do about 66% level-1, 33% level-0
+
+== SVT Trilinear Hack
+<<----`void fix_cracks(void)
+`{
+`   uint8 buffer[128*8*4], *p;
+`   int i;
+`
+`   p = buffer;
+`   for (i=1; i < 63; ++i,p+=16)
+`   {
+`      compute_fixed(p+ 0, i, 1);
+`      compute_fixed(p+ 4, i, 2);
+`      compute_fixed(p+ 8, i,61);
+`      compute_fixed(p+12, i,62);
+`   }
+`   for (i=3; i < 61; ++i)
+`   {
+`      compute_fixed(p+ 0, 1, i);
+`      compute_fixed(p+ 4, 2, i);
+`      compute_fixed(p+ 8,61, i);
+`      compute_fixed(p+12,62, i);
+`   }
+!base 450,200
+`   p = buffer;
+`   for (i=1; i < 63; ++i) {
+`      write_fixed(p+ 0, i, 1);
+`      write_fixed(p+ 4, i, 2);
+`      write_fixed(p+ 8, i,61);
+`      write_fixed(p+12, i,62);
+`   }
+`   for (i=3; i < 61; ++i) {
+`      write_fixed(p+ 0, 1, i);
+`      write_fixed(p+ 4, 2, i);
+`      write_fixed(p+ 8,61, i);
+`      write_fixed(p+12,62, i);
+`   }
+`}
+
+== SVT Physical "Coordinates"
+
+* Hide choice from SVT-using-shader
+
+-----`struct svt_phys_tc
+`{
+`   vec2 tc;
+`   #ifdef SVT_GRADIENTS
+`   vec4 grad;
+`   #endif
+`}
+`
+`vec4 vtexture2D(sampler2D tex, svt_phys_tc coord)
+`{
+`#ifdef SVT_GRADIENTS
+`   return texture2DGrad(tex, coord.coord, coord.grad.xy, coord.grad.zw);
+`#else
+`   return texture2D(tex, coord.coord, mip_debug_bias + mip_trilerp_bias);
+`#endif
+`}
+`                                                                  
+`svt_phys_tc vtex_map(vec2 address, sampler2D page_tex)
+`{
+`...
+`}
+
+== SVT Anisotropic Filter
+
+* Need even more padding
+* Anisotropy limited by padding
+** Padding "wastes" texture memory
+** Strike a balance
+* I haven't implemented it
+** --But I can't imagine any surprises
+* Increased physical texture space
+** Can't use low-res mipmaps edge-on
+
+== SVT Multitexture
+
+* Multiple textures using same TC
+** diffuse/albedo + gloss map + normal map
+* Simulate a "wide" (many-channel) virtual texture
+** One page table
+** Multiple physical textures
+** Reuse same physical coordinates
+*** No further shader work needed
+*** Just more TEX operations
+*** Concatenate SVT on front of regular shader
+
+== SVT Multitexture
+
+* Textures must be at same resolution
+** Not traditional requirement
+*** Could have reused same TC at different res
+**** E.g. 1024x1024 normal map, 512x512 diffuse
+** Due to mipmapping, that won't work here
+*** -I.e. doesn't work to just use half-size physical tex
+* Similar issue for light maps
+** Significant shader bloat to do 2+ SVTs
+*** -Tolerable on future generations?
+
+== SVT Wrapping
+
+* Let page table wraparound
+** Just works with existing shaders
+** Constrained to virtual texture dimension
+* In shader
+** Just need to make numbers wrap within range
+*** Rescale range to 0..1; fract(); unscale
+*** MAD, FRC, MAD
+* Similar options for large-scale clamping
+
+== SVT Infrastructure
+
+o Track physical page usage
+** Keep common pages from frame to frame
+** LRU to discard unused pages
+*** Keep unused pages as cache
+o Update page table as textures page in/out
+** Sparse updating
+o Swap out page?
+** Replace references with lower-res mipmap
+o Swap in page?
+** Update corresponding page table
+** Update all higher-res page entries
+*** If they refer to even-lower-res mipmap
+*** Can get excessive, I stop at 3 levels
+**** -policy
+
+== SVT Policy
+
+* What texture pages are needed?
+* Limited texture memory?
+* Limited download bandwith?
+** Or limited procedural-generation time
+** Or limited disk-decode bandwidth
+** Avoid frame-rate-independent feedback loop
+
+== SVT Needed Pages
+
+* Approach #1: terrain LOD
+** Quadtree in VTC space with error bounds
+*** Recurse until leaf
+* Very expensive and complicated
+* Issues
+oo If texture wraps
+*** Quadtree must cover full unwrapped space
+oo Multiple uses of texture
+*** Multiple quadtrees
+oo Deformation
+*** E.g. characters
+
+== SVT Needed Pages
+
+* Approach #2: Screen readback
+* Find out exactly what texels are needed
+** Render scene once
+*** Write out page IDs, mipmap level
+** Read scene back
+** Accumulate all page IDs currently visible
+** -Diff against downloaded pages
+** -Download new needed pages
+* Occluded texels not required
+
+!special 6
+
+== SVT Readback Issues
+!special 7
+
+o Doesn't handle transparency
+o Rapid rotation
+** Use oriention-independent LOD
+*** Extremely wasteful of space
+**** If you can generate quickly
+o Panning is worst case
+** Translation in texture space
+** Fixed movement rate + higher detail
+** -Not a problem with readback, but with unique texturing
+o Initial depth pass?
+** Depending on anti-aliasing options
+o Distinguish independent virtual textures
+** On separate surfaces
+** On one surface ("multi texture")
+
+== SVT Readback Issues
+
+o Limited page IDs
+** Use 4 bits for mip level
+** remaining 28 bits identify pages
+** 2^28 pages
+*** one 16384x16384-page virtual texture
+*** or 256 1024x1024-page virtual textures
+*** --Not enough texture memory for that many pages anyway
+**** --Unless you have page-page tables
+** or use multiple render targets
+*** or wider-bit-depth target
+o My demo uses 32-bit RGBA framebuffer:
+** 4 bits for mip level
+** 4 bits virtual-space identifier (16 textures)
+** 12-bit S page ID
+** 12-bit T page ID
+*** -Terrain is 1024x1024 pages, 64K x 64K texels
+**** --On laptop; on desktop it's 2048x2048 pages
+*** -Slides are 512x512 pages
+
+== SVT Needed Pages
+
+* -Approach #2.5: reduce resolution of approach #2
+* Use mip bias or math to compensate
+o Do we get dropouts?
+** Not on most surfaces, because we have large pages
+*** -Spatial coherence => some part of the page is visible
+** Need some part of thin object to show
+** Edge-on surface uses lowest mipmap level anyway
+** Can probably tolerate a factor of 2 reduction
+o This demo uses 8x in each dimension
+** But there are no thin objects
+** Presumably not actually practical
+
+== SVT Needed Pages
+
+* Approach #3
+* Use approach #2 for opaque objects
+* Use approach #1 for transparent objects
+** Or simpler approximation
+
+== Approach #2 Shader
+
+-----`void main()
+`{
+`   vec2 page = floor(gl_TexCoord[0].xy * page_table_size)/256.0;
+`   vec2 page_low  = fract(page);
+`   vec2 page_high = floor(page);// - page_low + 0.5);
+`   vec4 result;
+`   result.rg = floor(page_low * 256.0 + 0.5) / 255.0;
+`   result.b = (page_high.x + page_high.y * 16) / 255.0;
+`   float mip_level = tex_mip_level(gl_TexCoord[0].xy, virt_tex_size) + mip_sample_bias;
+`   mip_level = clamp(mip_level,0.0,15.0);
+`   result.a = (mip_level + space_id)/255.0;
+`   gl_FragColor = result;
+`}
+`
+`float tex_mip_level(vec2 coord, vec2 tex_size)
+`{
+`   vec2 dx_scaled, dy_scaled;
+`   vec2 coord_scaled = coord * tex_size;
+`   dx_scaled = ddx(coord_scaled);
+`   dy_scaled = ddy(coord_scaled);
+`   vec2 dtex = dx_scaled*dx_scaled + dy_scaled*dy_scaled;
+`   float min_delta = max(dtex.x,dtex.y);
+`   float miplevel = max(0.5 * log2(min_delta), 0.0);
+`   return miplevel;
+`}
+
+== Approach #2 Assembly
+
+----`MUL bias, fragment.texcoord[0], page_size;
+`MOV bias.w, mipmap_texture_bias;
+`TXB mip, bias, texture[0], 2D;
+`MUL mip.a, mip.a, two55_over_sixteen;
+`ADD mip.a, mip.a, mip_offset;
+`MIN mip.a, mip.a, fifteen;
+`ADD mip.a, mip.a, vspace_id;
+`MUL page.xy, fragment.texcoord[0], page_table_size;
+`FLR page.xy, page;
+`MUL page.xy, page, recip_256;
+`FRC page_low.xy, page;
+`FLR page_high.xy, page;
+`MAD res.rg, page_low, two56, one_half;
+`FLR res.rg, res;
+`MAD res.b, page_high.y, sixteen, page_high.x;
+`MOV res.a, mip.a;
+`MUL res, res, recip_255;
+`MOV result.color, res;
+
+== Approach #2 Assembly (cont)
+
+* --Uses a texture to compute mip level
+* --Uses math to compute page IDs
+** --Could be in a texture for more speed
+** --Would use as much texture memory as page table
+!base 150,400
+------`MUL bias, fragment.texcoord[0], page_size;
+`MOV bias.w, mipmap_texture_bias;
+`TXB mip, bias, texture[0], 2D;
+`MUL mip.a, mip.a, two55_over_sixteen;
+`ADD mip.a, mip.a, mip_offset;
+`MIN mip.a, mip.a, fifteen;
+`ADD mip.a, mip.a, vspace_id;
+`MUL page.xy, fragment.texcoord[0], page_table_size;
+`FLR page.xy, page;
+`MUL page.xy, page, recip_256;
+`FRC page_low.xy, page;
+`FLR page_high.xy, page;
+`MAD res.rg, page_low, two56, one_half;
+`FLR res.rg, res;
+`MAD res.b, page_high.y, sixteen, page_high.x;
+`MOV res.a, mip.a;
+`MUL res, res, recip_255;
+`MOV result.color, res;
+
+== Approach #2 Assembly (cont)
+
+* --Uses a texture to compute mip level
+* --Uses math to compute page IDs
+** --Could be in a texture for more speed
+** --Would use as much texture memory as page table
+!base 0,400
+
+-`TEX res.rgb, vtc, page_id_tex, 2D;
+`TEX res.a  , vtc, mipmap_tex , 2D;
+
+== Approach #2 Assembly (cont)
+
+* --Uses a texture to compute mip level
+* --Uses math to compute page IDs
+** --Could be in a texture for more speed
+** --Would use as much texture memory as page table
+** Use two 1D textures
+!base 0,420
+
+--`TEX res.rg, vtc.x, page_id1_tex, 2D;
+`TEX res.ba, vtc.y, page_id2_tex, 2D;
+`ADD res.g, res.g, res.a; // handwave
+`TEX res.a, vtc, mipmap_tex , 2D;
+
+== SVT Policy
+
+* -(What texture pages are needed?)
+* Limited texture memory?
+* Limited download bandwith?
+** Or limited procedural-generation time
+** Or limited disk-decode bandwidth
+** Avoid frame-rate-independent feedback loop
+
+== SVT Issues
+
+* Substitute mipmap pages
+** Replaces 4 higher-res pages
+oo Out of memory?
+*** Substitute low-res for high-res
+**** 4:1 savings
+***** Yay!
+oo Out of download bandwidth?
+*** Temporary substitution
+**** Next frame will download high-res
+**** Unless we're still out-of-bandwidth
+***** E.g. high-speed panning
+*** Results in eventual mipmap pop-in
+!special 8
+
+== SVT Mipmap Algorithm
+
+* Determine all texture pages desired
+o Force desire for all mipmaps of those
+** Wasteful, but a good simplification
+o Check if enough memory
+** If not, replace high-res pages with low-res
+*** --Based on world texel size
+** Repeat until desired-pages fit in memory
+o Lock all desired, already-present pages
+* Generate and download all remaining pages
+** In order of lowest-res mipmaps
+** Stop when download-limit reached
+** Discard unlocked pages in LRU order
+
+== Multiple SVTs
+
+* Share 1 physical texture with many page tables
+** If combined storage is bound, works great
+*** E.g. if using readback to get occlusion
+** Used in this demo
+* Use multiple physical textures
+** Worst case, some go unused, out of space?
+
+== Other SVT Issues
+
+o "Multitexture" issues
+** vtex with different multi-"depth" sharing physical
+*** -"Wastes" space looking at simple material
+*** Only a waste if insufficient space
+o Page size?
+** Smaller sizes
+*** More padding (bad)
+*** Less wastage (good)
+*** More page table traffic (bad)
+*** More granular downloads (good)
+** Larger sizes
+*** Opposites of all the above
+
+== Other SVT Issues
+
+o DXT / S3TC
+** Use RGB in DXT1, ignoring padding issues
+*** Popping all over?
+** Exact non-virtual results:
+*** Pad mip-level-1 by 4 texels around (one block)
+*** Nothing else seems to work on paper
+*** ---Anisotropy doesn't seem so bad now!
+** Use YCoCg in DXT5 (A = Y)
+*** Loss is so minimal it should probably be ok
+*** --id software paper
+o Predict needed pages in advance?
+** Always sounds good, never works?
+** Useless if procedural & at download limit
+** Could be a win for disk streaming
+
+== Summary
+
+* Conceptual virtual texture: large, imaginary
+* Mipmapped 2D page table texture
+** -Physical address of page
+** -Mip level
+* Physical 2D texture
+** -Pages stored willy-nilly in it
+** -Page edges padded
+* Download pages as needed
+** -Fall back on mipmaps
+
+== SVT
+
+* -After Feb 24, download source code from
+** -http://silverspaceship.com/src/svt
+*** ---For those in the back, that's
+
+silver space ship
+.com
+
+
+-Sean Barrett
+--sean@nothings.org
+#--sean2@silverspaceship.com
+
+
+== Todo
+
+* Talk about necessary amounts of memory
+** 1024x768 => worst case 2048x1536?
+* Re-examine padding
+* specials
+* rebuild fonts
+** kerning
+* texture generator
+** multiple textures
+** homogenity issues
+*** redo masks?
+
+
+== Notes
+
+Intro:
+   not powerpoint; virtual texture on intel graphics, whatever cpu
+   ton of stuff, going fast, slides have a lot of extra detail, online source
+
+Split all slides that use 'o' bullets
+
+
+what/why: just high-res textures, the rest falls out
+
+in a modern virtual memory hardware, physical memory (RAM), virtual memory (fictional flat address space). divided in pages.
+
+VM one slide (Mechanism: Page Mapping)
+   Physical address calculation
+   Page fault handling
+
+Drop "virtual textures: use VM"
+
+Mipmapping needs a lot more explanation
+
+Structure:
+
+   Simple physical address calculation
+   Simple page fault handling
+   Detailed physical address calculation
+   Detailed page fault handling
+

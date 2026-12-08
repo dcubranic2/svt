@@ -1,0 +1,207 @@
+width 2
+font 4
+
+xbase 480
+ybase 260
+
+textc 200,-85 "Physical"
+textc 200,-50 "Texture"
+
+bitmap 0
+pagestep 50
+
+page 0,3,1
+page 0,4,1
+page 0,2,2
+page 0,3,2
+page 0,4,2
+page 0,1,3
+page 0,2,3
+page 0,3,3
+endpage
+
+page 0,4,3
+page 0,1,4
+page 0,2,4
+page 0,3,4
+page 0,4,4
+page 0,3,5
+page 0,4,5
+page 0,7,5
+endpage
+
+page 0,4,6
+page 0,5,6
+page 0,6,6
+page 0,7,6
+page 0,4,7
+page 0,5,7
+page 0,6,7
+page 0,7,7
+endpage
+
+page 3,0,0
+page 2,0,0
+page 2,1,1
+page 1,1,0
+page 1,2,0
+page 1,0,1
+page 1,1,1
+page 1,0,2
+endpage
+
+xoff 100
+yoff 240
+
+bitmap 3
+pagestep 25
+
+page 0,3,1
+page 0,4,1
+page 0,2,2
+page 0,3,2
+page 0,4,2
+page 0,1,3
+page 0,2,3
+page 0,3,3
+endpage
+
+page 0,4,3
+page 0,1,4
+page 0,2,4
+page 0,3,4
+page 0,4,4
+page 0,3,5
+page 0,4,5
+page 0,7,5
+endpage
+
+page 0,4,6
+page 0,5,6
+page 0,6,6
+page 0,7,6
+page 0,4,7
+page 0,5,7
+page 0,6,7
+page 0,7,7
+endpage
+
+page 3,0,0
+page 2,0,0
+page 2,1,1
+page 1,1,0
+page 1,2,0
+page 1,0,1
+page 1,1,1
+page 1,0,2
+endpage
+
+grey 140
+width 2
+line 290,70,185,12
+line 290,70,275,-215
+disk 185,12,3
+disk 275,-215,3
+
+grey 0
+line 250,75,170,92
+line 250,75,240,-50
+disk 170,92,3
+disk 240,-50,3
+
+#line 1,63,141,244
+#width 3
+#line 1,63,8,51
+#textc 95,298 "sample"
+
+xbase 200
+ybase 262
+
+textc 100,-85 "Page"
+textc 100,-50 "Table"
+
+grey 0
+
+width 2
+grid 8,8,24,24 | box 0,0,24,24
+
+font 2
+
+grid 3,3,24,24 | textc 12,2 "25" 
+grid 3,5,24,24 | textc 132,2 "24"
+grid 4,3,24,24 | textc 12,122 "24"
+textc 84,2 "27"
+textc 108,2 "28"
+textc 12,74 "29"
+textc 12,98 "31"
+textc 132,122 "26"
+textc 156,122 "26"
+textc  84, 26 "0"
+textc 108, 26 "1"
+textc  60, 50 "2"
+textc  84, 50 "3"
+textc 108, 50 "4"
+textc  36, 74 "5"
+textc  60, 74 "6"
+textc  84, 74 "7"
+textc 108, 74 "8"
+textc  36, 98 "9"
+textc  60, 98 "10"
+textc  84, 98 "11"
+textc 108, 98 "12"
+textc  84,122 "13"
+textc 108,122 "14"
+textc 180,122 "15"
+textc 108,146 "16"
+textc 132,146 "17"
+textc 156,146 "18"
+textc 180,146 "19"
+textc 108,170 "20"
+textc 132,170 "21"
+textc 156,170 "22"
+textc 180,170 "23"
+width 4
+grey 80
+box 71,72,96,97
+grey 0
+
+width 2
+
+yoff 202
+xoff 48
+grey 0
+grid 4,4,24,24 | box 0,0,24,24
+textc 12,2 "25"
+textc 36,2 "27"
+textc 60,2 "28"
+textc 84,2 "24"
+textc 12,26 "29"
+textc 36,26 "30"
+textc 60,26 "24"
+textc 84,26 "24"
+textc 12,50 "31"
+textc 36,50 "24"
+textc 60,50 "26"
+textc 84,50 "26"
+textc 12,74 "24"
+textc 36,74 "24"
+textc 60,74 "26"
+textc 84,74 "26"
+
+width 5
+box 22,24,48,50
+width 2
+
+yoff 106
+xoff 24
+grey 0
+grid 2,2,24,24 | box 0,0,24,24
+textc 12,2 "25"
+textc 36,2 "24"
+textc 36,26 "26"
+textc 12,26 "24"
+
+yoff 58
+xoff 12
+grid 1,1,24,24 | box 0,0,24,24
+textc 12,2 "24"

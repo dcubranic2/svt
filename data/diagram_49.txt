@@ -1,0 +1,42 @@
+xoff -250
+yoff -20
+
+textc -30,0 "Mip level"
+textc -30,40 "(pages)"
+text  130,40 "Virtual texture coordinate"
+yoff 130
+
+textr 0,0 "1x1"
+text  100,0 "0.01001001010011101"
+#label -115,118,7
+label  130,270,50
+font 4
+#textc 2,20 "page TC"
+textc 200,60 "within-page TC"
+font 6
+
+yoff 120
+
+textr 0,0, "2x2"
+text  100,0 "0.01001001010011101"
+label 130,148,47
+label  153,290,47
+font 4
+textr 145,60 "page TC"
+text  180,60 "within-page TC"
+font 6
+
+
+yoff 160
+
+textr -20,-80, "..."
+
+
+textr 0,0, "16x16"
+text  100,0 "0.01001001010011101"
+label 134,208,47
+label  215,350,47
+font 4
+textr 185,60 "page TC"
+text  250,60 "within-page TC"
+font 5

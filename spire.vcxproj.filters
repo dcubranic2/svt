@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="glsl shaders">
+      <UniqueIdentifier>{830F4641-B2DE-478A-B48D-837B481CD717}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="arb_fragment_program">
+      <UniqueIdentifier>{1A06B11B-03F4-4492-9043-A73D2BF324A9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fonts">
+      <UniqueIdentifier>{DEBE42AD-345D-4A80-A7C3-0B0541FAB127}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="iprof">
+      <UniqueIdentifier>{50C6E7D3-C5A8-4806-9D56-B95DD7C6D684}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="gl helpers">
+      <UniqueIdentifier>{D513B8E7-F417-4261-8D2E-6C587A9C856B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="stb libs">
+      <UniqueIdentifier>{2C924227-F767-4B32-BFFC-5C186AAA068E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="fonts\consolas_10.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_12.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_16.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_20.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_24.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_30.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_36.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_40.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\consolas_48.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_16.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_20.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_30.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_36.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_40.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_44.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_50.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_56.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_60.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_64.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_68.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="fonts\times_72.c">
+      <Filter>fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="prof_draw.c">
+      <Filter>iprof</Filter>
+    </ClCompile>
+    <ClCompile Include="prof_gather.c">
+      <Filter>iprof</Filter>
+    </ClCompile>
+    <ClCompile Include="prof_process.c">
+      <Filter>iprof</Filter>
+    </ClCompile>
+    <ClCompile Include="prof_win32.c">
+      <Filter>iprof</Filter>
+    </ClCompile>
+    <ClCompile Include="glextdef.c">
+      <Filter>gl helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="stb.c">
+      <Filter>stb libs</Filter>
+    </ClCompile>
+    <ClCompile Include="stb_image.c">
+      <Filter>stb libs</Filter>
+    </ClCompile>
+    <ClCompile Include="demo.c" />
+    <ClCompile Include="diagram.c" />
+    <ClCompile Include="map.c" />
+    <ClCompile Include="pgen_bitmap.c" />
+    <ClCompile Include="svt_phystex.c" />
+    <ClCompile Include="svt_sparsetex.c" />
+    <ClCompile Include="svt_vtex.c" />
+    <ClCompile Include="text.c" />
+    <ClCompile Include="vec3f.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="prof.h">
+      <Filter>iprof</Filter>
+    </ClInclude>
+    <ClInclude Include="prof_gather.h">
+      <Filter>iprof</Filter>
+    </ClInclude>
+    <ClInclude Include="prof_internal.h">
+      <Filter>iprof</Filter>
+    </ClInclude>
+    <ClInclude Include="prof_win32.h">
+      <Filter>iprof</Filter>
+    </ClInclude>
+    <ClInclude Include="glall.h">
+      <Filter>gl helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="glext.h">
+      <Filter>gl helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="glextdef.h">
+      <Filter>gl helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="stb.h">
+      <Filter>stb libs</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_gl.h">
+      <Filter>stb libs</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image.h">
+      <Filter>stb libs</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_wingraph.h">
+      <Filter>stb libs</Filter>
+    </ClInclude>
+    <ClInclude Include="all.h" />
+    <ClInclude Include="pgen_bitmap.h" />
+    <ClInclude Include="svt_phystex.h" />
+    <ClInclude Include="svt_sparsetex.h" />
+    <ClInclude Include="svt_vtex.h" />
+    <ClInclude Include="vec3f.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="glsl\frag_unlit.txt">
+      <Filter>glsl shaders</Filter>
+    </None>
+    <None Include="glsl\fragshad.txt">
+      <Filter>glsl shaders</Filter>
+    </None>
+    <None Include="glsl\mip_shader.txt">
+      <Filter>glsl shaders</Filter>
+    </None>
+    <None Include="glsl\miplevel_func.txt">
+      <Filter>glsl shaders</Filter>
+    </None>
+    <None Include="glsl\virt_tex.txt">
+      <Filter>glsl shaders</Filter>
+    </None>
+    <None Include="frag_prog\fragprog.txt">
+      <Filter>arb_fragment_program</Filter>
+    </None>
+    <None Include="frag_prog\fragprog_opt.txt">
+      <Filter>arb_fragment_program</Filter>
+    </None>
+    <None Include="frag_prog\fragprog_unlit.txt">
+      <Filter>arb_fragment_program</Filter>
+    </None>
+    <None Include="frag_prog\mip_prog.txt">
+      <Filter>arb_fragment_program</Filter>
+    </None>
+    <None Include="frag_prog\mip_prog_opt.txt">
+      <Filter>arb_fragment_program</Filter>
+    </None>
+    <None Include="glext_list.txt">
+      <Filter>gl helpers</Filter>
+    </None>
+  </ItemGroup>
+</Project>

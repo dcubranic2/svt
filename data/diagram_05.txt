@@ -1,0 +1,41 @@
+xbase 190
+yoff 20
+font 5
+textc 77,-50 "Page table"
+width 2
+grid 6,12,25,30 | box 0,0,25,30
+width 4
+box 75,120,100,150
+font 5
+textc 77,370 "page TC: 3,4"
+
+width 1
+line 83,135,390,168
+
+xoff 250
+font 5
+textc 230,-55 "Physical texture"
+width 1
+grid 64,32,7,7 | box 0,0,7,7
+width 2
+grid 16,8,28,28 | box 0,0,28,28
+width 4
+box 140,168,168,196
+
+width 1
+line 138,198,100,270
+line 170,198,280,270
+
+xoff 100
+yoff 280
+width 1
+grid 16,16,12,12 | box 0,0,12,12
+width 3
+box 0,0,192,192
+width 4
+box 120,95,133,108
+
+font 5
+textc 295,50 "within-page"
+textc 295,95 "TC: 10,8"
+

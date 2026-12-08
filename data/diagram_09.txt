@@ -1,0 +1,24 @@
+yoff 100
+font 4
+
+xbase 200
+textc 64,-80 "nearest-neighbor"
+width 3
+grid 3,3,64,64 | disk 0,0,2
+disk 64,64,4
+width 1
+grid 3,3,64,64 | box -30,-30,30,30
+width 2
+box 32,32,96,96
+
+xbase 600
+textc 64,-80 "bilinear"
+width 3
+grid 3,3,64,64 | disk 0,0,2
+width 1
+grid 3,3,64,64 | box -30,-30,30,30
+xoff 64
+yoff 64
+width 3
+box -61,-61,61,61
+disk 0,0,4

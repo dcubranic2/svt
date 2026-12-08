@@ -1,0 +1,15 @@
+width 1
+font 4
+
+xbase 160
+ybase 250
+
+grid 20,20,14,14 | box 0,0,14,14
+
+xbase 600
+
+grid 20,20,14,14 | box 0,0,14,14
+width 3
+grid 21,1,14,14 | box 0,-14,14,0
+grid 1,20,14,14 | box 280,0,294,14
+

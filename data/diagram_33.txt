@@ -1,0 +1,257 @@
+width 2
+font 4
+
+bitmap 2
+xbase  160
+yoff 12
+
+dark   0,  0,0,0,0
+dark  34,  0,0,1,0
+dark  68,  0,0,2,0
+dark 102,  0,0,3,0
+dark 136,  0,0,4,0
+dark 170,  0,0,5,0
+dark 204,  0,0,6,0
+dark 238,  0,0,7,0
+
+dark   0, 34,0,0,1
+dark  34, 34,0,1,1
+dark  68, 34,0,2,1
+page 102, 34,0,3,1
+page 136, 34,0,4,1
+dark 170, 34,0,5,1
+dark 204, 34,0,6,1
+dark 238, 34,0,7,1
+
+dark   0, 68,0,0,2
+dark  34, 68,0,1,2
+page  68, 68,0,2,2
+page 102, 68,0,3,2
+page 136, 68,0,4,2
+dark 170, 68,0,5,2
+dark 204, 68,0,6,2
+dark 238, 68,0,7,2
+
+dark   0,102,0,0,3
+page  34,102,0,1,3
+page  68,102,0,2,3
+page 102,102,0,3,3
+page 136,102,0,4,3
+dark 170,102,0,5,3
+dark 204,102,0,6,3
+dark 238,102,0,7,3
+
+dark   0,136,0,0,4
+page  34,136,0,1,4
+page  68,136,0,2,4
+page 102,136,0,3,4
+page 136,136,0,4,4
+dark 170,136,0,5,4
+dark 204,136,0,6,4
+dark 238,136,0,7,4
+
+dark   0,170,0,0,5
+dark  34,170,0,1,5
+dark  68,170,0,2,5
+page 102,170,0,3,5
+page 136,170,0,4,5
+dark 170,170,0,5,5
+dark 204,170,0,6,5
+page 238,170,0,7,5
+
+dark   0,204,0,0,6
+dark  34,204,0,1,6
+dark  68,204,0,2,6
+dark 102,204,0,3,6
+page 136,204,0,4,6
+page 170,204,0,5,6
+page 204,204,0,6,6
+page 238,204,0,7,6
+
+dark   0,238,0,0,7
+dark  34,238,0,1,7
+dark  68,238,0,2,7
+dark 102,238,0,3,7
+page 136,238,0,4,7
+page 170,238,0,5,7
+page 204,238,0,6,7
+page 238,238,0,7,7
+
+
+yoff 280
+pagestep 34
+dark 1,0,0
+page 1,1,0
+page 1,2,0
+dark 1,3,0
+endpage
+page 1,0,1
+page 1,1,1
+dark 1,2,1
+dark 1,3,1
+endpage
+page 1,0,2
+page 1,1,2
+page 1,2,2
+dark 1,3,2
+endpage
+dark 1,0,3
+dark 1,1,3
+page 1,2,3
+dark 1,3,3
+endpage
+
+width 2
+line 60,40,160,160
+font 4
+text 170,140 "sample"
+disk 60,40,3
+
+
+
+yoff 34
+xoff 148
+
+page 2,0,0
+dark 2,1,0
+endpage
+dark 2,0,1
+page 2,1,1
+endpage
+
+
+xoff 76
+yoff 17
+page 3,0,0
+
+xbase 580
+ybase 262
+xbase 520
+ybase 182
+
+bitmap 0
+pagestep 50
+
+page 0,3,1
+page 0,4,1
+page 0,2,2
+page 0,3,2
+page 0,4,2
+page 0,1,3
+page 0,2,3
+page 0,3,3
+endpage
+
+page 0,4,3
+page 0,1,4
+page 0,2,4
+page 0,3,4
+page 0,4,4
+page 0,3,5
+page 0,4,5
+page 0,7,5
+endpage
+
+page 0,4,6
+page 0,5,6
+page 0,6,6
+page 0,7,6
+page 0,4,7
+page 0,5,7
+page 0,6,7
+page 0,7,7
+endpage
+
+page 3,0,0
+page 2,0,0
+page 2,1,1
+page 1,1,0
+page 1,2,0
+page 1,0,1
+page 1,1,1
+page 1,0,2
+#page 1,1,2
+#page 1,2,2
+#page 1,2,3
+endpage
+
+
+#line 1,63,141,244
+#width 3
+#line 1,63,8,51
+#textc 95,298 "sample"
+
+xbase 580
+ybase 262
+xoff -80
+yoff 190
+
+
+grey 128
+sbox 0,0,192,24
+sbox 120,0,192,120
+sbox 120,120,168,144
+sbox 0,144,96,192
+sbox 0,120,72,192
+sbox 0,0,24,120
+sbox 24,24,72,48
+sbox 24,48,48,72
+
+grey 0
+
+width 2
+grid 8,8,24,24 | box 0,0,24,24
+
+font 2
+
+textc  84, 26 "0"
+textc 108, 26 "1"
+textc  60, 50 "2"
+textc  84, 50 "3"
+textc 108, 50 "4"
+textc  36, 74 "5"
+textc  60, 74 "6"
+textc  84, 74 "7"
+textc 108, 74 "8"
+textc  36, 98 "9"
+textc  60, 98 "10"
+textc  84, 98 "11"
+textc 108, 98 "12"
+textc  84,122 "13"
+textc 108,122 "14"
+textc 180,122 "15"
+textc 108,146 "16"
+textc 132,146 "17"
+textc 156,146 "18"
+textc 180,146 "19"
+textc 108,170 "20"
+textc 132,170 "21"
+textc 156,170 "22"
+textc 180,170 "23"
+
+xoff 202
+grey 128
+sbox 0,0,24,24
+sbox 0,72,48,96
+sbox 72,0,96,96
+sbox 48,24,72,48
+grey 0
+grid 4,4,24,24 | box 0,0,24,24
+textc 36,2 "27"
+textc 60,2 "28"
+textc 12,26 "29"
+textc 36,26 "30"
+textc 12,50 "31"
+
+xoff 106
+grey 128
+sbox 24,0,48,24
+sbox 0,24,24,48
+grey 0
+grid 2,2,24,24 | box 0,0,24,24
+textc 12,2 "25"
+textc 36,26 "26"
+
+xoff 58
+grid 1,1,24,24 | box 0,0,24,24
+textc 12,2 "24"

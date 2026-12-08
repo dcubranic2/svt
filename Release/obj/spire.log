@@ -1,0 +1,149 @@
+﻿  consolas_10.c
+  consolas_12.c
+  consolas_16.c
+  consolas_20.c
+  consolas_24.c
+  consolas_30.c
+  consolas_36.c
+  consolas_40.c
+  consolas_48.c
+  times_16.c
+  times_20.c
+  times_30.c
+  times_36.c
+  times_40.c
+  times_44.c
+  times_50.c
+  times_56.c
+  times_60.c
+  times_64.c
+  times_68.c
+  Generating Code...
+  Compiling...
+  times_72.c
+  prof_draw.c
+  prof_gather.c
+  prof_process.c
+  prof_win32.c
+  glextdef.c
+  stb.c
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(1216,11): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  stb_image.c
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(1442,19): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(1545,14): warning C4996: 'strnicmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strnicmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(1779,26): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(4320,14): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(4477,25): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(4478,25): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(4967,22): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5007,7): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5077,8): warning C4996: 'strnicmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strnicmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5119,18): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5136,11): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5479,9): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5481,14): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5633,42): warning C4267: 'initializing': conversion from 'size_t' to 'int16', possible loss of data
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5649,12): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5664,12): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5682,12): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5789,44): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5836,8): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5876,27): warning C4047: 'function': 'const size_t' differs in levels of indirection from 'unsigned short [4]'
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5876,27): warning C4024: 'swprintf': different types for formal and actual parameter 2
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5878,27): warning C4047: 'function': 'const size_t' differs in levels of indirection from 'unsigned short [5]'
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5878,27): warning C4024: 'swprintf': different types for formal and actual parameter 2
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(5883,16): warning C4996: 'stricmp': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _stricmp. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(6003,41): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(8691,28): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(8709,7): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+C:\Users\DanijelČubranić\source\repos\svt\stb.h(10517,23): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+  (compiling source file 'stb.c')
+  
+  demo.c
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1957,22): warning C4473: 'sscanf' : not enough arguments passed for format string
+      C:\Users\DanijelČubranić\source\repos\svt\demo.c(1957,22):
+      placeholders and their parameters expect 5 variadic arguments, but 3 were provided
+      C:\Users\DanijelČubranić\source\repos\svt\demo.c(1957,22):
+      the missing variadic argument 4 is required by format string '%d'
+  
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1958,22): warning C4473: 'sscanf' : not enough arguments passed for format string
+      C:\Users\DanijelČubranić\source\repos\svt\demo.c(1958,22):
+      placeholders and their parameters expect 5 variadic arguments, but 3 were provided
+      C:\Users\DanijelČubranić\source\repos\svt\demo.c(1958,22):
+      the missing variadic argument 4 is required by format string '%d'
+  
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1912,42): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1916,44): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1920,49): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1947,44): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(1953,44): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(2435,23): warning C4566: character represented by universal-character-name '\u010C' cannot be represented in the current code page (1252)
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(2435,23): warning C4566: character represented by universal-character-name '\u0107' cannot be represented in the current code page (1252)
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(2442,4): warning C4566: character represented by universal-character-name '\u010C' cannot be represented in the current code page (1252)
+C:\Users\DanijelČubranić\source\repos\svt\demo.c(2442,4): warning C4566: character represented by universal-character-name '\u0107' cannot be represented in the current code page (1252)
+  diagram.c
+  map.c
+  pgen_bitmap.c
+  svt_phystex.c
+  svt_sparsetex.c
+  svt_vtex.c
+  text.c
+  vec3f.c
+  Generating Code...
+  spire.vcxproj -> C:\Users\DanijelČubranić\source\repos\svt\Release\spire.exe

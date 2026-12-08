@@ -1,0 +1,31 @@
+# left-of-center
+xbase 350
+yoff 100
+textr -20,0 "Virtual address:"
+text 20,0 "000100100101001110110010"
+
+width 1
+line 25,40, -17,102
+line 290,40, 270,102
+line 310,40, 300,102
+line 490,40, 497,102
+
+# center
+xbase 300
+yoff 100
+font 7
+text 20,0 "00010010010100 1110110010"
+font 6
+label 344,557,54
+label 22,325,54
+# center under label
+xoff 171
+yoff 65
+textc 0, 0 "page"
+textc 0,40 "number"
+# center under label
+xbase 300
+xoff 450
+textc 0, 0 "within-page"
+textc 0,44 "offset"
+

@@ -1,0 +1,23 @@
+yoff 160
+font 4
+
+xbase 200
+textc 96,-150 "nearest-neighbor page"
+width 3
+grid 4,4,64,64 | disk 0,0,2
+width 1
+grid 4,4,64,64 | box -30,-30,30,30
+width 3
+box -32,-32,224,224
+
+xbase 600
+textc 116,-150 "bilinear page"
+width 3
+box -32,-32,224,224
+xoff -32
+yoff -32
+width 3
+grid 5,5,64,64 | disk 0,0,2
+width 1
+grid 5,5,64,64 | box -64,-64,64,64
+grid 5,5,64,64 | disk 0,0,60

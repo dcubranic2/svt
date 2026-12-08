@@ -1,0 +1,48 @@
+width 1
+font 4
+
+xbase 160
+ybase 250
+
+grid 20,20,14,14 | box 0,0,14,14
+
+width 2
+line -20,0,-20,280
+font 3
+text -45,-15 "1"
+text -45,265 "0"
+font 5
+text -70,115 "T"
+
+line 0,300,280,300
+font 3
+textc 0,310 "0"
+textc 280,310 "1"
+font 5
+textc 140,320 "S"
+
+
+
+xbase 600
+width 1
+
+grid 20,20,14,14 | box 0,0,14,14
+width 3
+grid 21,1,14,14 | box 0,-14,14,0
+grid 1,20,14,14 | box 280,0,294,14
+
+width 2
+line -20,0,-20,280
+font 3
+text -45,-15 "1"
+text -45,265 "0"
+font 5
+text -70,115 "T"
+
+line 0,300,280,300
+font 3
+textc 0,310 "0"
+textc 280,310 "1"
+font 5
+textc 140,320 "S"
+

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{31093094-6850-4702-A905-C432807B295A}</ProjectGuid>
+    <RootNamespace>spire</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(ProjectDir)Debug\</OutDir>
+    <IntDir>$(ProjectDir)Debug\obj\</IntDir>
+    <TargetName>spire</TargetName>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(ProjectDir)Release\</OutDir>
+    <IntDir>$(ProjectDir)Release\obj\</IntDir>
+    <TargetName>spire</TargetName>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_MBCS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>opengl32.lib;glu32.lib;winmm.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_MBCS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>opengl32.lib;glu32.lib;winmm.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="fonts\consolas_10.c" />
+    <ClCompile Include="fonts\consolas_12.c" />
+    <ClCompile Include="fonts\consolas_16.c" />
+    <ClCompile Include="fonts\consolas_20.c" />
+    <ClCompile Include="fonts\consolas_24.c" />
+    <ClCompile Include="fonts\consolas_30.c" />
+    <ClCompile Include="fonts\consolas_36.c" />
+    <ClCompile Include="fonts\consolas_40.c" />
+    <ClCompile Include="fonts\consolas_48.c" />
+    <ClCompile Include="fonts\times_16.c" />
+    <ClCompile Include="fonts\times_20.c" />
+    <ClCompile Include="fonts\times_30.c" />
+    <ClCompile Include="fonts\times_36.c" />
+    <ClCompile Include="fonts\times_40.c" />
+    <ClCompile Include="fonts\times_44.c" />
+    <ClCompile Include="fonts\times_50.c" />
+    <ClCompile Include="fonts\times_56.c" />
+    <ClCompile Include="fonts\times_60.c" />
+    <ClCompile Include="fonts\times_64.c" />
+    <ClCompile Include="fonts\times_68.c" />
+    <ClCompile Include="fonts\times_72.c" />
+    <ClCompile Include="prof_draw.c" />
+    <ClCompile Include="prof_gather.c" />
+    <ClCompile Include="prof_process.c" />
+    <ClCompile Include="prof_win32.c" />
+    <ClCompile Include="glextdef.c" />
+    <ClCompile Include="stb.c" />
+    <ClCompile Include="stb_image.c" />
+    <ClCompile Include="demo.c" />
+    <ClCompile Include="diagram.c" />
+    <ClCompile Include="map.c" />
+    <ClCompile Include="pgen_bitmap.c" />
+    <ClCompile Include="svt_phystex.c" />
+    <ClCompile Include="svt_sparsetex.c" />
+    <ClCompile Include="svt_vtex.c" />
+    <ClCompile Include="text.c" />
+    <ClCompile Include="vec3f.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="prof.h" />
+    <ClInclude Include="prof_gather.h" />
+    <ClInclude Include="prof_internal.h" />
+    <ClInclude Include="prof_win32.h" />
+    <ClInclude Include="glall.h" />
+    <ClInclude Include="glext.h" />
+    <ClInclude Include="glextdef.h" />
+    <ClInclude Include="stb.h" />
+    <ClInclude Include="stb_gl.h" />
+    <ClInclude Include="stb_image.h" />
+    <ClInclude Include="stb_wingraph.h" />
+    <ClInclude Include="all.h" />
+    <ClInclude Include="pgen_bitmap.h" />
+    <ClInclude Include="svt_phystex.h" />
+    <ClInclude Include="svt_sparsetex.h" />
+    <ClInclude Include="svt_vtex.h" />
+    <ClInclude Include="vec3f.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="glsl\frag_unlit.txt" />
+    <None Include="glsl\fragshad.txt" />
+    <None Include="glsl\mip_shader.txt" />
+    <None Include="glsl\miplevel_func.txt" />
+    <None Include="glsl\virt_tex.txt" />
+    <None Include="frag_prog\fragprog.txt" />
+    <None Include="frag_prog\fragprog_opt.txt" />
+    <None Include="frag_prog\fragprog_unlit.txt" />
+    <None Include="frag_prog\mip_prog.txt" />
+    <None Include="frag_prog\mip_prog_opt.txt" />
+    <None Include="glext_list.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

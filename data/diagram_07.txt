@@ -1,0 +1,28 @@
+yoff 50
+xbase 100
+
+width 1
+grid 64,64,6,6 | box 0,0,6,6
+width 3
+grid 8,8,48,48 | box 0,0,48,48
+
+xbase 600
+
+width 1
+grid 32,32,6,6 | box 0,0,6,6
+width 3
+grid 4,4,48,48 | box 0,0,48,48
+
+yoff 220
+
+width 1
+grid 16,16,6,6 | box 0,0,6,6
+width 3
+grid 2,2,48,48 | box 0,0,48,48
+
+yoff 120
+
+width 1
+grid 8,8,6,6 | box 0,0,6,6
+width 3
+grid 1,1,48,48 | box 0,0,48,48

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "spire", "spire.vcxproj", "{31093094-6850-4702-A905-C432807B295A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x86 = Debug|x86
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31093094-6850-4702-A905-C432807B295A}.Debug|x86.ActiveCfg = Debug|Win32
+		{31093094-6850-4702-A905-C432807B295A}.Debug|x86.Build.0 = Debug|Win32
+		{31093094-6850-4702-A905-C432807B295A}.Release|x86.ActiveCfg = Release|Win32
+		{31093094-6850-4702-A905-C432807B295A}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EA0612C3-D942-4726-982D-E11C3CF97F1C}
+	EndGlobalSection
+EndGlobal

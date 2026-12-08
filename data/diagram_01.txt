@@ -1,0 +1,24 @@
+# left-of-center
+
+xbase 200
+yoff 50
+font 5
+textc 40,-80 "Virtual"
+textc 40,-50 "Memory"
+width 1
+grid 1,32,0,15 | box 0,0,80,15
+
+xbase 470
+textc 40,-50 "Page"
+width 1
+grid 1,8,0,15 | box 0,0,80,15
+width 3
+box 0,0,80,120
+
+xbase 740
+textc 40,-80 "VM"
+textc 40,-50 "Pages
+width 1
+grid 1,32,0,15 | box 0,0,80,15
+width 3
+grid 1,4,0,120 | box 0,0,80,120
